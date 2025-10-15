@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CharacterItem" load_steps=4 format=3 uid="uid://dqufccpqu7jcp"]
+
+[ext_resource type="Texture2D" uid="uid://drcqlly6m6jlo" path="res://src/assets/arts/characters/character_02.png" id="1_f3mmh"]
+[ext_resource type="Script" uid="uid://b7ttbskkvcife" path="res://src/scripts/ui/character_item.gd" id="2_5mrgc"]
+[ext_resource type="Texture2D" uid="uid://r1ktkc6tjbga" path="res://src/assets/arts/characters/char_02_full.png" id="3_4x1p1"]
+
+[resource]
+script = ExtResource("2_5mrgc")
+title = "Ronsoco"
+icon = ExtResource("1_f3mmh")
+texture = ExtResource("3_4x1p1")
+description = "A marcian from Italy. Likes to Eat people, but just when they are not respectfull."
+metadata/_custom_type_script = "uid://b7ttbskkvcife"

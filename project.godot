@@ -12,8 +12,17 @@ config_version=5
 
 config/name="moc_rpg_menus_godot"
 config/features=PackedStringArray("4.5", "Mobile")
-config/icon="res://icon.svg"
+config/icon="res://assets/icons/icon.svg"
+
+[display]
+
+window/stretch/scale=2.0
+
+[gui]
+
+theme/custom_font="uid://8adifbvd6a3k"
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=3
 renderer/rendering_method="mobile"

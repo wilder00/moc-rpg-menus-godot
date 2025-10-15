@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dwevxoavq6o33"]
+
+[ext_resource type="Texture2D" uid="uid://576wufxoo6j2" path="res://src/assets/arts/objects/axe_32x32.png" id="1_aag45"]
+[ext_resource type="Script" uid="uid://vrmtme4robmb" path="res://src/scripts/ui/Item.gd" id="2_f1xa7"]
+
+[resource]
+script = ExtResource("2_f1xa7")
+title = "Axe"
+icon = ExtResource("1_aag45")
+description = "A beatufil Axe to be used in the war or as a tool. Very important."
+metadata/_custom_type_script = "uid://vrmtme4robmb"
