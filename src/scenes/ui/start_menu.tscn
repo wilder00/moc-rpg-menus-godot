@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://cpiwywd8mbrpt"]
+[gd_scene load_steps=21 format=3 uid="uid://cpiwywd8mbrpt"]
 
 [ext_resource type="StyleBox" uid="uid://umf8t6rkwpcw" path="res://src/Resources/themes/hover_button.tres" id="1_xkflg"]
 [ext_resource type="StyleBox" uid="uid://bu1ct1urh8x4v" path="res://src/Resources/themes/normal_button.tres" id="2_jtwrv"]
@@ -19,7 +19,261 @@ Label/colors/font_shadow_color = Color(0, 0, 0, 0.5803922)
 RichTextLabel/colors/font_shadow_color = Color(0, 0, 0, 0.5803922)
 RichTextLabel/font_sizes/normal_font_size = 8
 
-[node name="StartMenu" type="Control" node_paths=PackedStringArray("description", "party_description")]
+[sub_resource type="Animation" id="Animation_1kp5r"]
+resource_name = "hide_party"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Party:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(2, 2),
+"update": 0,
+"values": [Vector2(309.5, 158), Vector2(1189, 158)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Party:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_l7bvl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Party:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(309.5, 158)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Party:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Inventory:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(79.5, 62.5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Inventory:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Menu:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(454, 163.5)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Menu:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_xjl67"]
+resource_name = "show_party"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Party:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(1189, 158), Vector2(309.5, 158)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Party:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+
+[sub_resource type="Animation" id="Animation_ruqwr"]
+resource_name = "hide_inventory"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Inventory:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(2, 2),
+"update": 0,
+"values": [Vector2(79.5, 62.5), Vector2(79.5, -510)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Inventory:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_qj23t"]
+resource_name = "show_inventory"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Inventory:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(79.5, -510), Vector2(79.5, 62.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Inventory:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+
+[sub_resource type="Animation" id="Animation_yakva"]
+resource_name = "hide_menu"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Menu:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(454, 163.5), Vector2(-279, 163.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Menu:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_pyhar"]
+resource_name = "show_menu"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Menu:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Vector2(-279, 163.5), Vector2(454, 163.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Menu:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xjl67"]
+_data = {
+&"RESET": SubResource("Animation_l7bvl"),
+&"hide_inventory": SubResource("Animation_ruqwr"),
+&"hide_menu": SubResource("Animation_yakva"),
+&"hide_party": SubResource("Animation_1kp5r"),
+&"show_inventory": SubResource("Animation_qj23t"),
+&"show_menu": SubResource("Animation_pyhar"),
+&"show_party": SubResource("Animation_xjl67")
+}
+
+[node name="StartMenu" type="Control" node_paths=PackedStringArray("menu", "inventory", "party", "animation_player", "description", "party_description")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,11 +282,14 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_vkd5k")
 script = ExtResource("3_w6nw8")
+menu = NodePath("Menu")
+inventory = NodePath("Inventory")
+party = NodePath("Party")
+animation_player = NodePath("AnimationPlayer")
 description = NodePath("Inventory/Description")
 party_description = NodePath("Party/Description")
 
 [node name="Menu" type="NinePatchRect" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -41,7 +298,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -122.0
 offset_top = -160.5
-offset_right = 122.0
+offset_right = 121.99988
 offset_bottom = 160.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -67,15 +324,15 @@ offset_bottom = 102.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Button" type="Button" parent="Menu/VBoxContainer"]
+[node name="Inventory" type="Button" parent="Menu/VBoxContainer"]
 layout_mode = 2
 text = "Inventory"
 
-[node name="Button2" type="Button" parent="Menu/VBoxContainer"]
+[node name="Party" type="Button" parent="Menu/VBoxContainer"]
 layout_mode = 2
 text = "Party"
 
-[node name="Button3" type="Button" parent="Menu/VBoxContainer"]
+[node name="Quit" type="Button" parent="Menu/VBoxContainer"]
 layout_mode = 2
 text = "Quit"
 
@@ -90,7 +347,7 @@ anchor_bottom = 0.5
 offset_left = -496.5
 offset_top = -261.5
 offset_right = 394.0
-offset_bottom = 176.0
+offset_bottom = 176.00024
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_l7bvl")
@@ -228,6 +485,7 @@ grow_vertical = 2
 scroll_active = false
 
 [node name="Party" type="NinePatchRect" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -236,7 +494,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -266.5
 offset_top = -166.0
-offset_right = 266.5
+offset_right = 266.50122
 offset_bottom = 166.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -304,3 +562,12 @@ offset_left = 15.0
 offset_top = 130.0
 offset_right = 137.0
 offset_bottom = 170.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_xjl67")
+}
+
+[connection signal="pressed" from="Menu/VBoxContainer/Inventory" to="." method="_on_inventory_pressed"]
+[connection signal="pressed" from="Menu/VBoxContainer/Party" to="." method="_on_party_pressed"]
+[connection signal="pressed" from="Menu/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
